@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.jorel:commandapi-{platform}-core:11.1.0")
+    implementation("dev.jorel:commandapi-{platform}-core:11.2.0")
     implementation("dev.s7a:commandapi-{platform}-kotlin-improved:<version>")
 }
 ```

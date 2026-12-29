@@ -43,6 +43,9 @@ subprojects {
 
         tasks.withType<ShadowJar> {
             archiveClassifier.set("")
+            filesMatching("META-INF/*.kotlin_module") {
+                duplicatesStrategy = DuplicatesStrategy.INCLUDE
+            }
         }
     }
 

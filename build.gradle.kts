@@ -8,10 +8,10 @@ plugins {
     alias(libs.plugins.git.version)
 }
 
-val gitVersion: Closure<String> by extra
+val gitVersion = extra["gitVersion"] as Closure<*>
 
 group = "dev.s7a"
-version = gitVersion()
+version = gitVersion.call().toString()
 
 allprojects {
     repositories {
