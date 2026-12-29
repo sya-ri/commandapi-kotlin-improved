@@ -68,6 +68,9 @@ subprojects {
         "21_8" to "1.21.8",
         "21_10" to "1.21.10",
         "21_11" to "1.21.11",
+        "26_1_2" to "26.1.2",
+        "26_2" to "26.2",
+        "26_3" to "26.3",
     ).forEach { (name, version) ->
         tasks.register<LaunchMinecraftServerTask>("buildAndLaunchServer$name") {
             dependsOn("build")

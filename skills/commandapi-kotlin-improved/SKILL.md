@@ -50,7 +50,7 @@ Match the platform-specific artifacts:
 - CommandAPI core: `dev.jorel:commandapi-{platform}-core`
 - Improved DSL: `dev.s7a:commandapi-{platform}-kotlin-improved`
 
-If the project already depends on CommandAPI, preserve its version line unless the user asked for an upgrade. This library targets CommandAPI `11.2.0` in this repository.
+If the project already depends on CommandAPI, preserve its version line unless the user asked for an upgrade. This library targets CommandAPI `12.1.0` in this repository.
 
 ## Migration Rules
 
