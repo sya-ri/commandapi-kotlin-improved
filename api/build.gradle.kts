@@ -1,5 +1,6 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
     alias(libs.plugins.dokka)
@@ -22,7 +23,7 @@ subprojects {
             configure(
                 KotlinJvm(
                     javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationJavadoc"),
-                    sourcesJar = true,
+                    sourcesJar = SourcesJar.Sources(),
                 ),
             )
             pom {

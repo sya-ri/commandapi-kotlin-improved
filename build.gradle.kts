@@ -1,4 +1,5 @@
 import groovy.lang.Closure
+import org.gradle.api.attributes.java.TargetJvmVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -8,10 +9,10 @@ plugins {
     alias(libs.plugins.git.version)
 }
 
-val gitVersion: Closure<String> by extra
+val gitVersion = extra["gitVersion"] as Closure<*>
 
 group = "dev.s7a"
-version = gitVersion()
+version = gitVersion.call().toString()
 
 allprojects {
     repositories {
@@ -39,9 +40,14 @@ subprojects {
     }
 
     java {
-        toolchain {
-            languageVersion.set(JavaLanguageVersion.of(17))
-        }
+        toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Paper and Velocity supply their own APIs at runtime. Compile against their Java 25 variants.
+    configurations.compileClasspath {
+        attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
     }
 
     tasks.withType<KotlinCompile>().configureEach {
