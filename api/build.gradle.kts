@@ -14,7 +14,7 @@ subprojects {
         apply(plugin = "org.jetbrains.dokka-javadoc")
         apply(plugin = "com.vanniktech.maven.publish")
 
-        version = "1.3.1"
+        version = "1.4.0"
 
         mavenPublishing {
             publishToMavenCentral()
